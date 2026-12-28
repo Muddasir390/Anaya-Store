@@ -1,11 +1,7 @@
-"use client";
-
-import { motion } from "motion/react";
-
+/**
+ * Slides each page in with plain CSS. Keep content visible in the server HTML: starting at
+ * opacity 0 from JS leaves the page blank until every script has downloaded and hydrated.
+ */
 export default function Template({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
-      {children}
-    </motion.div>
-  );
+  return <div className="page-in">{children}</div>;
 }

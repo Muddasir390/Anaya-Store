@@ -11,8 +11,9 @@ const cormorant = Cormorant_Garamond({
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
 });
-const naskh = Noto_Naskh_Arabic({ variable: "--font-naskh", subsets: ["arabic"], weight: ["400", "500", "600", "700"], display: "swap" });
-const amiri = Amiri({ variable: "--font-amiri", subsets: ["arabic"], weight: ["400", "700"] });
+// Arabic-script fonts are large, so they are not preloaded: the browser fetches them only when used.
+const naskh = Noto_Naskh_Arabic({ variable: "--font-naskh", subsets: ["arabic"], weight: ["400", "500", "600", "700"], display: "swap", preload: false });
+const amiri = Amiri({ variable: "--font-amiri", subsets: ["arabic"], weight: "400", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

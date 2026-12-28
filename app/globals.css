@@ -132,6 +132,8 @@ body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* ---------- Extra motion ---------- */
+@keyframes page-in { from { transform: translateY(10px); } }
+.page-in { animation: page-in .45s cubic-bezier(.22, 1, .36, 1); }
 @keyframes dust { 0% { transform: translateY(0) scale(1); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-140px) scale(.4); opacity: 0; } }
 .dust { position: absolute; border-radius: 999px; background: var(--gold); animation: dust linear infinite; pointer-events: none; }
 .snap-rail { scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; }

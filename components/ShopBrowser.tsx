@@ -120,7 +120,7 @@ export default function ShopBrowser({
         </div>
       ) : (
         <motion.div layout className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
-          {list.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
+          {list.map((p, i) => <ProductCard key={p.id} product={p} index={i} eager={i < 4} />)}
         </motion.div>
       )}
     </>

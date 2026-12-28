@@ -91,7 +91,7 @@ export default function ProductDetail({ product, whatsapp }: { product: Product;
           }}
         >
           <motion.div className="absolute inset-0" style={{ scale: zoom, transformOrigin: origin, willChange: "transform" }}>
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div key={`${shot}-${product.images.length ? "" : colorIdx}`} className="absolute inset-0" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
               {product.images.length ? (
                 <ProductImage product={product} index={shot} sizes="(min-width:1024px) 1000px, 100vw" priority />

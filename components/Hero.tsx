@@ -89,7 +89,8 @@ export default function Hero({ slides }: { slides: HeroSlide[] }) {
 
       <div className="container-x relative grid items-center gap-8 py-12 md:grid-cols-[1.05fr_1fr] md:py-20">
         <motion.div style={{ y: yText }} className="min-h-[26rem] md:min-h-[32rem]">
-          <AnimatePresence mode="wait" custom={dir}>
+          {/* initial={false}: the first slide is visible in the server HTML; later slides still animate */}
+          <AnimatePresence mode="wait" custom={dir} initial={false}>
             <motion.div key={s.id} exit={{ opacity: 0, x: -40 * dir * (rtl ? -1 : 1) }} transition={{ duration: 0.3 }}>
               <motion.p initial={{ opacity: 0, x: rtl ? 16 : -16 }} animate={{ opacity: 1, x: 0 }} className="eyebrow flex items-center gap-3">
                 <motion.span initial={{ width: 0 }} animate={{ width: 40 }} transition={{ duration: 0.8 }} className="block h-px bg-gold" /> {s.eyebrow}

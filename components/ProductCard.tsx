@@ -10,7 +10,8 @@ import { loc } from "@/lib/i18n";
 import { useT } from "./Locale";
 import type { Product } from "@/lib/types";
 
-export default function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
+/** `eager` skips the scroll-in fade so cards at the top of a page show before scripts load. */
+export default function ProductCard({ product, index = 0, eager = false }: { product: Product; index?: number; eager?: boolean }) {
   const { wishlist, toggleWish, hydrated } = useStore();
   const { t, locale } = useT();
   const name = loc(product, "name", locale);
@@ -27,7 +28,7 @@ export default function ProductCard({ product, index = 0 }: { product: Product; 
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 30 }}
+      initial={eager ? false : { opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.6, delay: (index % 4) * 0.07, ease: [0.22, 1, 0.36, 1] }}
