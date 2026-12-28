@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, Truck, Banknote, MessageCircle, RotateCcw, Sparkles } from "lucide-react";
-import Hero, { type HeroSlide } from "@/components/Hero";
+import Hero from "@/components/Hero";
 import Rail from "@/components/Rail";
 import ReviewsCarousel from "@/components/ReviewsCarousel";
 import { SectionHead } from "@/components/WordReveal";
-import { money } from "@/lib/format";
 import Reveal from "@/components/Reveal";
 import ProductCard from "@/components/ProductCard";
 import AbayaArt from "@/components/AbayaArt";
@@ -35,39 +34,9 @@ export default async function Home() {
   const newest = products.slice(0, 8);
   const swatches = ["#141414", "#c9b08a", "#0f5c4a", "#c98a96"];
 
-  const lineSplit = (name: string) => {
-    const w = name.split(" ");
-    if (w.length <= 3) return w;
-    const mid = Math.ceil(w.length / 2);
-    return [w.slice(0, mid).join(" "), w.slice(mid).join(" ")];
-  };
-  const lookbook = [
-    { id: "lb-desert", img: "/demo/lookbook-desert.jpg", name: t("lb1.name"), tag: t("lb1.tag"), text: t("lb1.text") },
-    { id: "lb-villa", img: "/demo/lookbook-villa.jpg", name: t("lb2.name"), tag: t("lb2.tag"), text: t("lb2.text") },
-    { id: "lb-studio", img: "/demo/lookbook-studio.jpg", name: t("lb3.name"), tag: t("lb3.tag"), text: t("lb3.text") },
-  ];
-  const withPhotos = featured.filter((p) => p.images[0]).slice(0, 5);
-  const slides: HeroSlide[] = [
-    { id: "brand", eyebrow: t("hero.eyebrow"), lines: [t("hero.l1"), t("hero.l2"), t("hero.l3")], big: true, text: t("hero.text"), href: "/shop", cta: t("hero.cta"), caption: t("hero.caption"), colors: ["#141414", "#0f5c4a"], images: [lookbook[0].img, null] },
-    ...(withPhotos.length >= 2 ? withPhotos : featured.slice(0, 4)).map((p, k): HeroSlide => ({
-      id: p.id,
-      eyebrow: loc(p, "tagline", locale) || t("hero.featured"),
-      lines: lineSplit(loc(p, "name", locale)),
-      text: ((d) => (d.length > 150 ? d.slice(0, 147) + "…" : d))(loc(p, "description", locale)),
-      href: `/shop/${p.slug}`,
-      cta: t("hero.view"),
-      price: money(p.price),
-      caption: loc(p, "name", locale),
-      colors: [p.colors[0]?.hex ?? swatches[k % 4], p.colors[1]?.hex ?? swatches[(k + 1) % 4]],
-      images: [p.images[0] ?? null, p.images[1] ?? null],
-    })),
-    ...(featured.length < 2 ? lookbook.slice(1).map((l): HeroSlide => ({ id: l.id, eyebrow: l.tag, lines: l.name.split(" "), text: l.text, href: "/shop", cta: t("hero.explore"), caption: l.name, colors: ["#141414", "#c9b08a"], images: [l.img, null] })) : []),
-  ];
-
-
   return (
     <>
-      <Hero slides={slides} />
+      <Hero />
 
       {/* Category tiles */}
       <section className="container-x py-16">

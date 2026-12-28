@@ -20,6 +20,8 @@ export const en = {
   "a.prev": "Previous slide",
   "a.next": "Next slide",
   "a.goto": "Go to slide {n}",
+  "a.pauseVideo": "Pause video",
+  "a.playVideo": "Play video",
   "a.scrollLeft": "Scroll left",
   "a.scrollRight": "Scroll right",
   "a.review": "Review {n}",

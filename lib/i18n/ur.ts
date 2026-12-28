@@ -21,6 +21,8 @@ export const ur: Record<Key, string> = {
   "a.prev": "پچھلی سلائیڈ",
   "a.next": "اگلی سلائیڈ",
   "a.goto": "سلائیڈ {n} پر جائیں",
+  "a.pauseVideo": "ویڈیو روکیں",
+  "a.playVideo": "ویڈیو چلائیں",
   "a.scrollLeft": "بائیں سرکائیں",
   "a.scrollRight": "دائیں سرکائیں",
   "a.review": "رائے {n}",
