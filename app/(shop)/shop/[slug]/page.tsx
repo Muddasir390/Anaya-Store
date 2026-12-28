@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import ProductDetail from "@/components/ProductDetail";
 import ProductCard from "@/components/ProductCard";
 import { getProduct, getProducts, getSettings, getCategories } from "@/lib/data";
-import { CURRENCY } from "@/lib/config";
+import { CURRENCY, SHOW_PRICES } from "@/lib/config";
 import { getT } from "@/lib/i18n/server";
 import { loc } from "@/lib/i18n";
 
@@ -32,12 +32,12 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
     name: product.name,
     description: product.description,
     image: product.images,
-    offers: {
+    ...(SHOW_PRICES && { offers: {
       "@type": "Offer",
       priceCurrency: CURRENCY,
       price: product.price,
       availability: product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-    },
+    } }),
   };
 
   return (

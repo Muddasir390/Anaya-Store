@@ -44,12 +44,12 @@ export default function Header() {
   return (
     <header
       className={`sticky top-0 z-40 transition-all duration-300 ${
-        scrolled ? "border-b border-line bg-bg/80 backdrop-blur-xl" : "bg-transparent"
+        scrolled ? "border-b border-line bg-bg/95 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
       <div className="container-x flex h-[4.5rem] items-center justify-between gap-4">
         <button
-          className="grid h-10 w-10 place-items-center rounded-full border border-line md:hidden"
+          className="grid h-10 w-10 place-items-center rounded-md border border-line md:hidden"
           onClick={() => setMenu(true)}
           aria-label={t("a.openMenu")}
         >
@@ -74,10 +74,10 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/shop?focus=search" aria-label={t("a.search")} className="grid h-10 w-10 place-items-center rounded-full border border-line transition hover:border-gold hover:text-gold max-sm:hidden">
+          <Link href="/shop?focus=search" aria-label={t("a.search")} className="grid h-10 w-10 place-items-center rounded-md border border-line transition hover:border-gold hover:text-gold max-sm:hidden">
             <Search className="h-[18px] w-[18px]" />
           </Link>
-          <Link href="/wishlist" aria-label={t("a.wishlist")} className="relative grid h-10 w-10 place-items-center rounded-full border border-line transition hover:border-gold hover:text-gold max-sm:hidden">
+          <Link href="/wishlist" aria-label={t("a.wishlist")} className="relative grid h-10 w-10 place-items-center rounded-md border border-line transition hover:border-gold hover:text-gold max-sm:hidden">
             <Heart className="h-[18px] w-[18px]" />
             {hydrated && wishlist.length > 0 && (
               <span className="absolute -end-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-1 text-[10px] font-bold text-on-gold">
@@ -90,7 +90,7 @@ export default function Header() {
           <button
             onClick={() => setOpen(true)}
             aria-label={t("a.cart", { n: count })}
-            className="relative grid h-10 w-10 place-items-center rounded-full bg-fg text-bg transition hover:opacity-85"
+            className="relative grid h-10 w-10 place-items-center rounded-md bg-fg text-bg transition hover:opacity-85"
           >
             <ShoppingBag className="h-[18px] w-[18px]" />
             <AnimatePresence>
@@ -129,7 +129,7 @@ export default function Header() {
             >
               <div className="flex items-center justify-between">
                 <Logo />
-                <button onClick={() => setMenu(false)} aria-label={t("a.closeMenu")} className="grid h-10 w-10 place-items-center rounded-full border border-line">
+                <button onClick={() => setMenu(false)} aria-label={t("a.closeMenu")} className="grid h-10 w-10 place-items-center rounded-md border border-line">
                   <X className="h-[18px] w-[18px]" />
                 </button>
               </div>

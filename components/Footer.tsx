@@ -10,7 +10,7 @@ export default async function Footer({ settings }: { settings: SiteSettings }) {
   const locale: Locale = await getLocale();
   const t = makeT(locale);
   return (
-    <footer className="mt-24 border-t border-line bg-surface-2/50">
+    <footer className="lapis mt-24">
       <div className="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo />
@@ -20,9 +20,9 @@ export default async function Footer({ settings }: { settings: SiteSettings }) {
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1"><Phone className="h-4 w-4 shrink-0 text-gold" />{splitPhones(settings.phones).map((p) => <a key={p} href={telHref(p)} dir="ltr" className="transition hover:text-fg">{prettyPhone(p)}</a>)}</p>
           </address>
           <div className="mt-6 flex gap-3">
-            <a href={`https://instagram.com/${settings.instagram}`} target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-line transition hover:border-gold hover:text-gold"><Instagram className="h-[18px] w-[18px]" /></a>
-            <a href={whatsappLink(settings.whatsapp_number, t("wa.hello"))} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="grid h-10 w-10 place-items-center rounded-full border border-line transition hover:border-gold hover:text-gold"><MessageCircle className="h-[18px] w-[18px]" /></a>
-            <a href={`mailto:${settings.contact_email}`} aria-label="Email" className="grid h-10 w-10 place-items-center rounded-full border border-line transition hover:border-gold hover:text-gold"><Mail className="h-[18px] w-[18px]" /></a>
+            <a href={`https://instagram.com/${settings.instagram}`} target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-md border border-line transition hover:border-gold hover:text-gold"><Instagram className="h-[18px] w-[18px]" /></a>
+            <a href={whatsappLink(settings.whatsapp_number, t("wa.hello"))} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="grid h-10 w-10 place-items-center rounded-md border border-line transition hover:border-gold hover:text-gold"><MessageCircle className="h-[18px] w-[18px]" /></a>
+            <a href={`mailto:${settings.contact_email}`} aria-label="Email" className="grid h-10 w-10 place-items-center rounded-md border border-line transition hover:border-gold hover:text-gold"><Mail className="h-[18px] w-[18px]" /></a>
           </div>
         </div>
         <FooterCol title={t("ft.shop")} links={[[t("ft.all"), "/shop"], [t("ft.everyday"), "/shop?category=everyday"], [t("ft.occasion"), "/shop?category=occasion"], [t("ft.embroidered"), "/shop?category=embroidered"]]} />

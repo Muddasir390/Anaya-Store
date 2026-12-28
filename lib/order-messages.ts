@@ -1,3 +1,4 @@
+import { SHOW_PRICES } from "./config";
 import { money } from "./format";
 import type { TFn } from "./i18n";
 import type { Key } from "./i18n";
@@ -5,11 +6,11 @@ import type { Order, OrderItem } from "./types";
 
 type Line = Pick<OrderItem, "name" | "quantity" | "size" | "color" | "price">;
 
-const lines = (items: Line[], t: TFn) =>
+const lines = (items: Line[], t: TFn, prices = true) =>
   items
     .map((i) => {
       const meta = [i.size && t("cart.size", { s: i.size }), i.color].filter(Boolean).join(", ");
-      return `• ${i.name} ×${i.quantity}${meta ? ` (${meta})` : ""} — ${money(i.price * i.quantity)}`;
+      return `• ${i.name} ×${i.quantity}${meta ? ` (${meta})` : ""}${prices ? ` — ${money(i.price * i.quantity)}` : ""}`;
     })
     .join("\n");
 
@@ -18,9 +19,9 @@ export function customerToStoreMessage(o: Pick<Order, "order_number" | "customer
   return [
     t("oc.waHello", { n: o.order_number }),
     "",
-    lines(items, t),
+    lines(items, t, SHOW_PRICES),
     "",
-    t("oc.waTotal", { total: money(o.total) }),
+    SHOW_PRICES ? t("oc.waTotal", { total: money(o.total) }) : t("oc.waAskTotal"),
     t("oc.waName", { name: o.customer_name }),
     t("oc.waDeliver", { address: o.address, city: o.city }),
     "",
@@ -28,7 +29,8 @@ export function customerToStoreMessage(o: Pick<Order, "order_number" | "customer
   ].join("\n");
 }
 
-/** Message the STORE (admin) sends to the customer — written in the language the customer ordered in. */
+/** Message the STORE (admin) sends to the customer — written in the language the customer ordered in.
+ *  Always includes prices: this is where the customer gets their total while prices are hidden on the site. */
 export function storeToCustomerMessage(o: Order, items: Line[], t: TFn) {
   return [
     t("wa.storeHello", { name: o.customer_name }),

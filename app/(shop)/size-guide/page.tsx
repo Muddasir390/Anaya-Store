@@ -23,7 +23,7 @@ export default async function SizeGuide() {
       <p>{t("sg.p1")}</p>
       <div className="card overflow-x-auto !p-0">
         <table className="w-full min-w-[30rem] text-start text-sm">
-          <thead className="border-b border-line text-xs uppercase tracking-widest text-gold">
+          <thead className="border-b border-line text-xs text-gold">
             <tr>{[t("sg.size"), t("sg.in"), t("sg.cm"), t("sg.height")].map((h) => <th key={h} className="p-4 text-start font-semibold">{h}</th>)}</tr>
           </thead>
           <tbody>

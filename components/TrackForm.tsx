@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { motion } from "motion/react";
 import { Check, Loader2 } from "lucide-react";
 import { trackOrder, type TrackResult } from "@/app/(shop)/track/actions";
+import { SHOW_PRICES } from "@/lib/config";
 import { dateTime, money } from "@/lib/format";
 import { useT } from "./Locale";
 import type { Key } from "@/lib/i18n";
@@ -28,11 +29,11 @@ export default function TrackForm() {
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="card mt-6 p-6 md:p-8">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-2xl font-semibold">{res.number}</h2>
-            {res.total > 0 && <span className="font-semibold">{money(res.total)}</span>}
+            {SHOW_PRICES && res.total > 0 && <span className="font-semibold">{money(res.total)}</span>}
           </div>
           {res.total > 0 && <p className="text-xs text-muted">{t("tr.placed", { date: dateTime(res.createdAt) })}</p>}
           {res.status === "cancelled" ? (
-            <p className="mt-6 rounded-xl bg-danger/10 p-4 text-sm text-danger">{t("tr.cancelled")}</p>
+            <p className="mt-6 rounded-md bg-danger/10 p-4 text-sm text-danger">{t("tr.cancelled")}</p>
           ) : (
             <ol className="mt-8 space-y-0">
               {STEPS.map((s, i) => (

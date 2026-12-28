@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Check, MessageCircle } from "lucide-react";
 import { customerToStoreMessage } from "@/lib/order-messages";
+import { SHOW_PRICES } from "@/lib/config";
 import { money, whatsappLink } from "@/lib/format";
 import { useT } from "./Locale";
 import type { Order } from "@/lib/types";
@@ -63,11 +64,13 @@ export default function OrderConfirmation({ number, order, whatsapp }: { number:
               {lines.map((l, i) => (
                 <li key={i} className="flex justify-between gap-4">
                   <span>{l.name} ×{l.quantity}{l.size ? ` · ${t("cart.size", { s: l.size })}` : ""}{l.color ? ` · ${l.color}` : ""}</span>
-                  <span className="font-medium">{money(l.price * l.quantity)}</span>
+                  {SHOW_PRICES && <span className="font-medium">{money(l.price * l.quantity)}</span>}
                 </li>
               ))}
             </ul>
-            <div className="mt-4 flex justify-between border-t border-line pt-4 font-semibold"><span>{t("oc.total")}</span><span>{money(total)}</span></div>
+            {SHOW_PRICES
+              ? <div className="mt-4 flex justify-between border-t border-line pt-4 font-semibold"><span>{t("oc.total")}</span><span>{money(total)}</span></div>
+              : <p className="mt-4 border-t border-line pt-4 text-sm text-muted">{t("price.confirm")}</p>}
           </div>
         )}
 

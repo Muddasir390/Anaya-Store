@@ -9,6 +9,7 @@ import ProductImage from "./ProductImage";
 import AbayaArt from "./AbayaArt";
 import Image from "next/image";
 import { useStore } from "./Providers";
+import { SHOW_PRICES } from "@/lib/config";
 import { discountPct, money, whatsappLink } from "@/lib/format";
 import { loc } from "@/lib/i18n";
 import { useT } from "./Locale";
@@ -41,7 +42,7 @@ export default function ProductDetail({ product, whatsapp }: { product: Product;
 
   const color = product.colors[colorIdx] ?? null;
   const soldOut = product.stock <= 0;
-  const off = discountPct(product.price, product.compare_at_price);
+  const off = SHOW_PRICES ? discountPct(product.price, product.compare_at_price) : 0;
   const liked = hydrated && wishlist.includes(product.id);
   const shots = product.images.length ? product.images : [null, null, null];
 
@@ -57,7 +58,7 @@ export default function ProductDetail({ product, whatsapp }: { product: Product;
     if (buyNow) setOpen(false);
   }
 
-  const askText = t("pd.waMsg", { name, price: money(product.price), url: typeof window !== "undefined" ? window.location.href : "" });
+  const askText = t(SHOW_PRICES ? "pd.waMsg" : "pd.waMsgNoPrice", { name, price: money(product.price), url: typeof window !== "undefined" ? window.location.href : "" });
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
@@ -65,13 +66,13 @@ export default function ProductDetail({ product, whatsapp }: { product: Product;
       <div className="grid gap-3 md:grid-cols-[5rem_1fr]">
         <div className="order-2 flex gap-3 md:order-1 md:flex-col">
           {shots.map((s, i) => (
-            <button key={i} onClick={() => setShot(i)} aria-label={t("pd.viewImage", { n: i + 1 })} className={`relative aspect-[3/4] w-20 shrink-0 overflow-hidden rounded-xl border transition ${shot === i ? "border-gold ring-2 ring-gold/30" : "border-line opacity-70 hover:opacity-100"}`}>
+            <button key={i} onClick={() => setShot(i)} aria-label={t("pd.viewImage", { n: i + 1 })} className={`relative aspect-[3/4] w-20 shrink-0 overflow-hidden rounded-md border transition ${shot === i ? "border-gold ring-2 ring-gold/30" : "border-line opacity-70 hover:opacity-100"}`}>
               {s ? <Image src={s} alt="" fill sizes="80px" className="object-cover" /> : <AbayaArt color={product.colors[i % Math.max(product.colors.length, 1)]?.hex} seed={product.id + i} className="absolute inset-0 h-full w-full" />}
             </button>
           ))}
         </div>
         <div
-          className={`relative order-1 aspect-[3/4] overflow-hidden rounded-[1.8rem] border border-line bg-surface-2 md:order-2 ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"} touch-pan-y`}
+          className={`relative order-1 aspect-[3/4] overflow-hidden rounded-md border border-line bg-surface-2 md:order-2 ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"} touch-pan-y`}
           onPointerEnter={(e) => { if (e.pointerType === "mouse" && !reduce) { zoom.set(ZOOM); setZoomed(true); } }}
           onPointerMove={(e) => {
             const r = e.currentTarget.getBoundingClientRect();
@@ -101,10 +102,10 @@ export default function ProductDetail({ product, whatsapp }: { product: Product;
             </motion.div>
           </AnimatePresence>
           </motion.div>
-          <span className={`pointer-events-none absolute bottom-3 end-3 flex items-center gap-1.5 rounded-full bg-bg/80 px-3 py-1.5 text-[11px] font-semibold backdrop-blur transition-opacity duration-300 ${zoomed ? "opacity-0" : "opacity-100"}`}>
+          <span className={`pointer-events-none absolute bottom-3 end-3 flex items-center gap-1.5 rounded-[3px] bg-bg/80 px-3 py-1.5 text-[11px] font-semibold backdrop-blur transition-opacity duration-300 ${zoomed ? "opacity-0" : "opacity-100"}`}>
             <ZoomIn className="h-3.5 w-3.5 text-gold" /> {t("pd.zoom")}
           </span>
-          {off > 0 && <span dir="ltr" className="absolute start-4 top-4 rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-widest text-on-gold">−{off}%</span>}
+          {off > 0 && <span dir="ltr" className="absolute start-4 top-4 rounded-[3px] bg-gold px-3 py-1 text-xs font-bold text-on-gold">−{off}%</span>}
         </div>
       </div>
 
@@ -112,10 +113,10 @@ export default function ProductDetail({ product, whatsapp }: { product: Product;
       <div className="lg:pt-4">
         <p className="eyebrow">{loc(product, "tagline", locale) || "Anaya"}</p>
         <h1 className="mt-3 font-display text-5xl font-medium leading-[1.02] md:text-6xl">{name}</h1>
-        <div className="mt-5 flex items-baseline gap-3">
+        {SHOW_PRICES && <div className="mt-5 flex items-baseline gap-3">
           <span className="text-3xl font-semibold">{money(product.price)}</span>
           {product.compare_at_price && product.compare_at_price > product.price && <span className="text-lg text-muted line-through">{money(product.compare_at_price)}</span>}
-        </div>
+        </div>}
         <p className="mt-6 leading-relaxed text-muted">{loc(product, "description", locale)}</p>
 
         {product.colors.length > 0 && (
@@ -123,7 +124,7 @@ export default function ProductDetail({ product, whatsapp }: { product: Product;
             <p className="label">{t("pd.colour")} — <span className="text-fg">{color?.name}</span></p>
             <div className="flex gap-3">
               {product.colors.map((c, i) => (
-                <button key={c.name} onClick={() => setColorIdx(i)} aria-label={c.name} aria-pressed={i === colorIdx} className={`h-9 w-9 rounded-full border-2 p-0.5 transition ${i === colorIdx ? "border-gold" : "border-transparent hover:border-line"}`}>
+                <button key={c.name} onClick={() => setColorIdx(i)} aria-label={c.name} aria-pressed={i === colorIdx} className={`h-9 w-9 rounded-md border-2 p-0.5 transition ${i === colorIdx ? "border-gold" : "border-transparent hover:border-line"}`}>
                   <span className="block h-full w-full rounded-full border border-line" style={{ background: c.hex }} />
                 </button>
               ))}
@@ -139,7 +140,7 @@ export default function ProductDetail({ product, whatsapp }: { product: Product;
             </div>
             <div className="flex flex-wrap gap-2">
               {product.sizes.map((s) => (
-                <button key={s} onClick={() => { setSize(s); setError(""); }} aria-pressed={size === s} className={`h-11 min-w-12 rounded-full border px-4 text-sm font-medium transition ${size === s ? "border-gold bg-gold text-on-gold" : "border-line hover:border-gold"}`}>{s}</button>
+                <button key={s} onClick={() => { setSize(s); setError(""); }} aria-pressed={size === s} className={`h-11 min-w-12 rounded-md border px-4 text-sm font-medium transition ${size === s ? "border-gold bg-gold text-on-gold" : "border-line hover:border-gold"}`}>{s}</button>
               ))}
             </div>
             {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}
@@ -147,7 +148,7 @@ export default function ProductDetail({ product, whatsapp }: { product: Product;
         )}
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <div dir="ltr" className="flex items-center rounded-full border border-line">
+          <div dir="ltr" className="flex items-center rounded-md border border-line">
             <button onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label={t("pd.dec")} className="grid h-12 w-12 place-items-center"><Minus className="h-4 w-4" /></button>
             <span className="w-8 text-center font-semibold">{qty}</span>
             <button onClick={() => setQty((q) => Math.min(Math.min(10, product.stock || 10), q + 1))} aria-label={t("pd.inc")} className="grid h-12 w-12 place-items-center"><Plus className="h-4 w-4" /></button>
@@ -159,7 +160,7 @@ export default function ProductDetail({ product, whatsapp }: { product: Product;
               </motion.span>
             </AnimatePresence>
           </button>
-          <button onClick={() => toggleWish(product.id)} aria-label={liked ? t("pc.removeWish") : t("pd.saveWish")} aria-pressed={liked} className="grid h-[3.2rem] w-[3.2rem] place-items-center rounded-full border border-line transition hover:border-gold">
+          <button onClick={() => toggleWish(product.id)} aria-label={liked ? t("pc.removeWish") : t("pd.saveWish")} aria-pressed={liked} className="grid h-[3.2rem] w-[3.2rem] place-items-center rounded-md border border-line transition hover:border-gold">
             <Heart className={`h-5 w-5 ${liked ? "fill-gold text-gold" : ""}`} />
           </button>
         </div>
@@ -173,7 +174,7 @@ export default function ProductDetail({ product, whatsapp }: { product: Product;
           {[
             { id: "details", t: t("pd.details"), c: loc(product, "material", locale) ? `${loc(product, "material", locale)}.` : t("pd.fabricFallback") },
             { id: "care", t: t("pd.care"), c: loc(product, "care", locale) || t("pd.careFallback") },
-            { id: "ship", t: t("pd.ship"), c: t("pd.shipText") },
+            { id: "ship", t: t("pd.ship"), c: t(SHOW_PRICES ? "pd.shipText" : "pd.shipTextNoPrice") },
           ].map((a) => (
             <div key={a.id}>
               <button onClick={() => setOpenAcc(openAcc === a.id ? null : a.id)} aria-expanded={openAcc === a.id} className="flex w-full items-center justify-between py-4 text-left font-medium">

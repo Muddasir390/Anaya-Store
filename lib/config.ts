@@ -1,4 +1,10 @@
 export const CURRENCY = process.env.NEXT_PUBLIC_CURRENCY || "PKR";
+/**
+ * Prices are hidden from shoppers for now (until the real product photos are in).
+ * Set to true to show them again everywhere: cards, product pages, bag, checkout, tracking, messages.
+ * The admin panel always shows prices.
+ */
+export const SHOW_PRICES: boolean = false;
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL

@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import ProductCard from "./ProductCard";
 import { useT } from "./Locale";
+import { SHOW_PRICES } from "@/lib/config";
 import { loc } from "@/lib/i18n";
 import type { Category, Product } from "@/lib/types";
 
@@ -68,12 +69,12 @@ export default function ShopBrowser({
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative min-w-[12rem] flex-1 md:max-w-xs">
             <Search className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-            <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("shop.search")} aria-label={t("shop.search")} className="input !rounded-full !py-2.5 !ps-10" />
+            <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("shop.search")} aria-label={t("shop.search")} className="input !rounded-md !py-2.5 !ps-10" />
           </div>
           <div className="no-scrollbar flex flex-1 gap-2 overflow-x-auto">
             {[{ slug: "", name: t("shop.all"), name_ur: "" }, ...categories].map((c) => (
-              <button key={c.slug} onClick={() => setCat(c.slug)} className={`relative shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition ${cat === c.slug ? "border-transparent text-on-gold" : "border-line hover:border-gold"}`}>
-                {cat === c.slug && <motion.span layoutId="cat-pill" className="absolute inset-0 rounded-full bg-gold" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
+              <button key={c.slug} onClick={() => setCat(c.slug)} className={`relative shrink-0 rounded-md border px-4 py-2 text-sm font-medium transition ${cat === c.slug ? "border-transparent text-on-gold" : "border-line hover:border-gold"}`}>
+                {cat === c.slug && <motion.span layoutId="cat-pill" className="absolute inset-0 rounded-md bg-gold" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
                 <span className="relative">{c.slug ? loc(c, "name", locale) : c.name}</span>
               </button>
             ))}
@@ -81,10 +82,10 @@ export default function ShopBrowser({
           <button onClick={() => setFiltersOpen((v) => !v)} className="btn btn-ghost !px-4 !py-2.5" aria-expanded={filtersOpen}>
             <SlidersHorizontal className="h-4 w-4" /> {t("shop.filters")}{activeFilters ? ` (${activeFilters})` : ""}
           </button>
-          <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label={t("shop.sort")} className="input !w-auto !rounded-full !py-2.5">
+          <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label={t("shop.sort")} className="input !w-auto !rounded-md !py-2.5">
             <option value="new">{t("shop.sortNew")}</option>
-            <option value="price-asc">{t("shop.sortAsc")}</option>
-            <option value="price-desc">{t("shop.sortDesc")}</option>
+            {SHOW_PRICES && <option value="price-asc">{t("shop.sortAsc")}</option>}
+            {SHOW_PRICES && <option value="price-desc">{t("shop.sortDesc")}</option>}
             <option value="name">{t("shop.sortName")}</option>
           </select>
         </div>
@@ -95,7 +96,7 @@ export default function ShopBrowser({
                 <div className="flex items-center gap-2">
                   <span className="label !mb-0">{t("shop.size")}</span>
                   {allSizes.map((s) => (
-                    <button key={s} onClick={() => setSize(size === s ? "" : s)} className={`h-9 min-w-9 rounded-full border px-3 text-sm transition ${size === s ? "border-gold bg-gold text-on-gold" : "border-line hover:border-gold"}`}>{s}</button>
+                    <button key={s} onClick={() => setSize(size === s ? "" : s)} className={`h-9 min-w-9 rounded-md border px-3 text-sm transition ${size === s ? "border-gold bg-gold text-on-gold" : "border-line hover:border-gold"}`}>{s}</button>
                   ))}
                 </div>
                 <label className="flex cursor-pointer items-center gap-2 text-sm">

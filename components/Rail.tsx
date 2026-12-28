@@ -63,7 +63,7 @@ export default function Rail({ children }: { children: React.ReactNode }) {
           onClick={() => by(side === "start" ? -1 : 1)}
           disabled={edge[side]}
           aria-label={side === "start" ? t("a.scrollLeft") : t("a.scrollRight")}
-          className={`absolute top-[38%] hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-line bg-bg/90 shadow-lg backdrop-blur transition hover:border-gold hover:text-gold disabled:pointer-events-none disabled:opacity-0 lg:grid ${side === "start" ? "-left-5" : "-right-5"}`}
+          className={`absolute top-[38%] hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-md border border-line bg-bg/90 shadow-lg backdrop-blur transition hover:border-gold hover:text-gold disabled:pointer-events-none disabled:opacity-0 lg:grid ${side === "start" ? "-left-5" : "-right-5"}`}
         >
           {side === "start" ? <ChevronLeft className="h-5 w-5" /> : <ChevronRight className="h-5 w-5" />}
         </button>

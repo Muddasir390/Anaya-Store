@@ -18,7 +18,7 @@ export default function LangToggle({ className = "" }: { className?: string }) {
         router.refresh();
       }}
       aria-label={t("a.lang")}
-      className={`flex h-10 items-center gap-1.5 rounded-full border border-line px-3 text-sm font-semibold transition hover:border-gold hover:text-gold ${className}`}
+      className={`flex h-10 items-center gap-1.5 rounded-md border border-line px-3 text-sm font-semibold transition hover:border-gold hover:text-gold ${className}`}
     >
       <Languages className="h-[18px] w-[18px]" />
       <span lang={next}>{t("lang.other")}</span>

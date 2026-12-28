@@ -8,6 +8,7 @@ import { useStore } from "./Providers";
 import AbayaArt from "./AbayaArt";
 import Image from "next/image";
 import { placeOrder } from "@/app/(shop)/checkout/actions";
+import { SHOW_PRICES } from "@/lib/config";
 import { money } from "@/lib/format";
 import { useT } from "./Locale";
 import type { SiteSettings } from "@/lib/types";
@@ -88,7 +89,7 @@ export default function CheckoutForm({ settings }: { settings: SiteSettings }) {
 
         <section className="card p-6 md:p-8">
           <h2 className="font-display text-2xl font-semibold">{t("co.payment")}</h2>
-          <div className="mt-4 flex items-center gap-4 rounded-2xl border border-gold bg-gold-soft/40 p-4">
+          <div className="mt-4 flex items-center gap-4 rounded-md border border-gold bg-gold-soft/40 p-4">
             <Banknote className="h-6 w-6 text-gold" />
             <div>
               <p className="font-semibold">{t("co.cod")}</p>
@@ -103,23 +104,23 @@ export default function CheckoutForm({ settings }: { settings: SiteSettings }) {
         <ul className="space-y-4">
           {items.map((i) => (
             <li key={i.key} className="flex gap-3">
-              <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg border border-line bg-surface-2">
+              <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-md border border-line bg-surface-2">
                 {i.image ? <Image src={i.image} alt="" fill sizes="64px" className="object-cover" /> : <AbayaArt color={i.color?.hex} seed={i.productId} className="absolute inset-0 h-full w-full" />}
               </div>
               <div className="min-w-0 flex-1 text-sm">
                 <p className="font-display text-lg font-semibold leading-tight">{locale === "ur" && i.nameUr ? i.nameUr : i.name}</p>
                 <p className="text-xs text-muted">{[i.size && t("cart.size", { s: i.size }), i.color?.name, t("cart.qty", { n: i.quantity })].filter(Boolean).join(" · ")}</p>
               </div>
-              <span className="text-sm font-semibold">{money(i.price * i.quantity)}</span>
+              {SHOW_PRICES && <span className="text-sm font-semibold">{money(i.price * i.quantity)}</span>}
             </li>
           ))}
         </ul>
-        <div className="space-y-2 border-t border-line pt-4 text-sm">
+        {SHOW_PRICES ? <div className="space-y-2 border-t border-line pt-4 text-sm">
           <div className="flex justify-between"><span className="text-muted">{t("co.subtotal")}</span><span>{money(subtotal)}</span></div>
           <div className="flex justify-between"><span className="text-muted">{t("co.shipping")}</span><span>{shipping === 0 ? t("co.free") : money(shipping)}</span></div>
           <div className="flex justify-between border-t border-line pt-3 text-lg font-semibold"><span>{t("co.total")}</span><span>{money(total)}</span></div>
-        </div>
-        {error && <p role="alert" className="rounded-xl border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</p>}
+        </div> : <p className="border-t border-line pt-4 text-sm">{t("price.confirm")}</p>}
+        {error && <p role="alert" className="rounded-md border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</p>}
         <button disabled={pending} className="btn btn-gold w-full !py-4">
           {pending ? <><Loader2 className="h-4 w-4 animate-spin" /> {t("co.placing")}</> : t("co.place")}
         </button>

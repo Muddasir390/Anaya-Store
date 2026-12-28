@@ -49,8 +49,11 @@ export default function HeroVideo({ src, poster, href, caption }: { src: string;
 
   return (
     <div className="relative mx-auto aspect-[3/4] w-full max-w-[24rem] md:max-w-[28rem]">
-      <div aria-hidden className="pointer-events-none absolute -inset-3 rounded-t-[999px] rounded-b-[2.2rem] border border-gold/35" />
-      <div className="absolute inset-0 isolate overflow-hidden rounded-t-[999px] rounded-b-[1.6rem] border border-line bg-surface-2 shadow-[var(--shadow)]">
+      {/* outline of the same arch, just outside the picture */}
+      <svg aria-hidden viewBox="0 0 300 400" preserveAspectRatio="none" className="pointer-events-none absolute -inset-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)] overflow-visible">
+        <path d="M0 400V128C0 68 84 40 150 0 216 40 300 68 300 128V400Z" fill="none" stroke="var(--gold)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <div className="arch absolute inset-0 isolate overflow-hidden bg-surface-2">
         <Image src={poster} alt="" fill sizes="(min-width:768px) 448px, 90vw" priority className="object-cover" />
         <video
           ref={ref}
@@ -71,7 +74,7 @@ export default function HeroVideo({ src, poster, href, caption }: { src: string;
           type="button"
           onClick={() => setWanted((w) => !w)}
           aria-label={t(wanted ? "a.pauseVideo" : "a.playVideo")}
-          className="absolute bottom-5 end-5 grid h-11 w-11 place-items-center rounded-full bg-black/45 text-white transition hover:bg-black/65"
+          className="absolute bottom-5 end-5 grid h-11 w-11 place-items-center rounded-md bg-black/45 text-white transition hover:bg-black/65"
         >
           {wanted ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
         </button>

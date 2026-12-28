@@ -25,7 +25,7 @@ export default function ScrollExtras() {
             initial={{ opacity: 0, y: 20, scale: 0.8 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20, scale: 0.8 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label={t("a.top")}
-            className="fixed bottom-24 end-6 z-30 grid h-11 w-11 place-items-center rounded-full border border-line bg-bg/90 backdrop-blur transition hover:border-gold hover:text-gold"
+            className="fixed bottom-24 end-6 z-30 grid h-11 w-11 place-items-center rounded-md border border-line bg-bg/90 backdrop-blur transition hover:border-gold hover:text-gold"
           >
             <ArrowUp className="h-4 w-4" />
           </motion.button>

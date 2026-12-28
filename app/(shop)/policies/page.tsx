@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
+import { SHOW_PRICES } from "@/lib/config";
 import { getT } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,7 +13,7 @@ export default async function Policies() {
   return (
     <PageShell eyebrow={t("pol.eyebrow")} title={t("pol.title")}>
       <h2>{t("pol.h1")}</h2>
-      <p>{t("pol.p1")}</p>
+      <p>{t(SHOW_PRICES ? "pol.p1" : "pol.p1NoPrice")}</p>
       <h2>{t("pol.h2")}</h2>
       <p>{t("pol.p2")}</p>
       <h2 id="privacy">{t("pol.h3")}</h2>
