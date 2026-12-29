@@ -31,11 +31,30 @@ export default async function Home() {
   ];
   const featured = (products.filter((p) => p.is_featured).length ? products.filter((p) => p.is_featured) : products).slice(0, 4);
   const newest = products.slice(0, 8);
+  // Photos of our own stock.
+  const real = [
+    { src: "/collection/magenta-white-flowers.jpg", alt: t("home.real3") },
+    { src: "/collection/charcoal-white-flowers.jpg", alt: t("home.real4") },
+    { src: "/collection/rose-gold-flowers.jpg", alt: t("home.real1") },
+    { src: "/collection/rust-leaf-embroidery.jpg", alt: t("home.real2") },
+  ];
   const swatches = ["#141414", "#c9b08a", "#0f5c4a", "#c98a96"];
 
   return (
     <>
       <Hero />
+
+      {/* Our own abayas */}
+      <section className="container-x pt-16">
+        <SectionHead eyebrow={t("home.real")} title={t("home.realTitle")} />
+        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+          {real.map((r) => (
+            <div key={r.src} className="relative aspect-[3/4] overflow-hidden rounded-md bg-surface-2">
+              <Image src={r.src} alt={r.alt} fill sizes="(min-width:768px) 25vw, 50vw" className="object-cover" />
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Category tiles */}
       <section className="container-x py-16">

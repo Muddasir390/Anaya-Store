@@ -8,18 +8,17 @@ export function WordReveal({ text, className = "" }: { text: string; className?:
   return (
     <span className={className} aria-label={text}>
       {words.map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom" aria-hidden>
+        // Watch the frame, not the word: the word starts fully clipped, so it may never count as in view.
+        <motion.span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom" aria-hidden initial="hidden" whileInView="shown" viewport={{ once: true, margin: "-40px" }}>
           <motion.span
             className="inline-block"
-            initial={{ y: "110%" }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
+            variants={{ hidden: { y: "110%" }, shown: { y: 0 } }}
             transition={{ duration: 0.8, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
             {w}
           </motion.span>
           {i < words.length - 1 && " "}
-        </span>
+        </motion.span>
       ))}
     </span>
   );

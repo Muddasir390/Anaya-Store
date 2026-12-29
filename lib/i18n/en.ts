@@ -53,6 +53,12 @@ export const en = {
   "lb3.text": "Bold prints and layered textures made to be noticed.",
 
   // home
+  "home.real": "From our collection",
+  "home.realTitle": "Embroidered abayas",
+  "home.real1": "Dusty rose abaya with gold flower embroidery",
+  "home.real2": "Rust abaya with leaf embroidery and gold trim",
+  "home.real3": "Magenta abaya with white flower embroidery",
+  "home.real4": "Charcoal abaya with white flower embroidery",
   "home.collections": "Collections",
   "home.find": "Find your signature",
   "home.viewAll": "View all",
