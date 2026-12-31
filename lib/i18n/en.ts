@@ -25,6 +25,11 @@ export const en = {
   "a.scrollLeft": "Scroll left",
   "a.scrollRight": "Scroll right",
 
+  // sample items popup
+  "sample.title": "Our collection is coming soon",
+  "sample.text": "Welcome to Anaya! All the items listed here right now are only samples. We will update the shop with our real collection soon.",
+  "sample.ok": "OK, look around",
+
   // hero
   "hero.eyebrow": "New Season Collection",
   "hero.l1": "Modest.",

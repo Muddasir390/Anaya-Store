@@ -4,11 +4,12 @@ import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import WhatsAppFab from "@/components/WhatsAppFab";
 import ScrollExtras from "@/components/ScrollExtras";
+import SampleNotice from "@/components/SampleNotice";
 import { LocaleProvider } from "@/components/Locale";
 import { getSettings } from "@/lib/data";
 import { getT } from "@/lib/i18n/server";
 import { loc } from "@/lib/i18n";
-import { CURRENCY, SHOW_PRICES } from "@/lib/config";
+import { CURRENCY, SHOW_PRICES, SHOW_SAMPLE_NOTICE } from "@/lib/config";
 
 /** While prices are hidden, drop the parts of the announcement ("A · B") that quote an amount. */
 const announcementText = (s: string) =>
@@ -30,6 +31,7 @@ export default async function ShopLayout({ children }: LayoutProps<"/">) {
         <CartDrawer settings={settings} />
         <WhatsAppFab number={settings.whatsapp_number} />
         <ScrollExtras />
+        {SHOW_SAMPLE_NOTICE && <SampleNotice />}
       </div>
     </LocaleProvider>
   );

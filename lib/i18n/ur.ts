@@ -26,6 +26,11 @@ export const ur: Record<Key, string> = {
   "a.scrollLeft": "بائیں سرکائیں",
   "a.scrollRight": "دائیں سرکائیں",
 
+  // sample items popup
+  "sample.title": "ہمارا کلیکشن جلد آ رہا ہے",
+  "sample.text": "عنایہ میں خوش آمدید! اس وقت یہاں موجود تمام آئٹمز صرف نمونے ہیں۔ ہم جلد ہی اپنا اصل کلیکشن شامل کریں گے۔",
+  "sample.ok": "ٹھیک ہے، ویب سائٹ دیکھیں",
+
   "hero.eyebrow": "نئے موسم کا کلیکشن",
   "hero.l1": "باوقار۔",
   "hero.l2": "جدید۔",

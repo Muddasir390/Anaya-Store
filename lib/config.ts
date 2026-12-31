@@ -5,6 +5,11 @@ export const CURRENCY = process.env.NEXT_PUBLIC_CURRENCY || "PKR";
  * The admin panel always shows prices.
  */
 export const SHOW_PRICES: boolean = false;
+/**
+ * Shows a popup, once per visit, saying the listed items are samples.
+ * Set to false when the real collection is in the shop.
+ */
+export const SHOW_SAMPLE_NOTICE: boolean = true;
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
