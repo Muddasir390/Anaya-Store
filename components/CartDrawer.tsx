@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useStore } from "./Providers";
 import AbayaArt from "./AbayaArt";
-import { SHOW_PRICES } from "@/lib/config";
+import { CHECKOUT_OPEN, SHOW_PRICES } from "@/lib/config";
 import { money } from "@/lib/format";
 import { useT } from "./Locale";
 import type { SiteSettings } from "@/lib/types";
@@ -88,8 +88,17 @@ export default function CartDrawer({ settings }: { settings: SiteSettings }) {
                 </ul>
                 <div className="space-y-3 border-t border-line p-5">
                   {SHOW_PRICES && <div className="flex justify-between text-sm"><span className="text-muted">{t("cart.subtotal")}</span><span className="text-lg font-semibold">{money(subtotal)}</span></div>}
-                  <p className="text-xs text-muted">{t(SHOW_PRICES ? "cart.shipNote" : "price.confirm")}</p>
-                  <Link href="/checkout" onClick={() => setOpen(false)} className="btn btn-gold w-full">{t("cart.checkout")}</Link>
+                  {CHECKOUT_OPEN ? (
+                    <>
+                      <p className="text-xs text-muted">{t(SHOW_PRICES ? "cart.shipNote" : "price.confirm")}</p>
+                      <Link href="/checkout" onClick={() => setOpen(false)} className="btn btn-gold w-full">{t("cart.checkout")}</Link>
+                    </>
+                  ) : (
+                    <>
+                      <p className="font-semibold">{t("closed.title")}</p>
+                      <p className="text-sm text-muted">{t("closed.text")}</p>
+                    </>
+                  )}
                 </div>
               </>
             )}

@@ -29,6 +29,8 @@ export const en = {
   "sample.title": "Our collection is coming soon",
   "sample.text": "Welcome to Anaya! All the items listed here right now are only samples. We will update the shop with our real collection soon.",
   "sample.ok": "OK, look around",
+  "closed.title": "Orders are not open yet",
+  "closed.text": "The items here are only samples for now. You can place orders once our real collection is in the shop.",
 
   // hero
   "hero.eyebrow": "New Season Collection",

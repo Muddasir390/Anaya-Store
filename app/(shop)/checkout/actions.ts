@@ -1,7 +1,7 @@
 "use server";
 
 import { z } from "zod";
-import { hasServiceRole, hasSupabase } from "@/lib/config";
+import { CHECKOUT_OPEN, hasServiceRole, hasSupabase } from "@/lib/config";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { digitsOnly } from "@/lib/format";
 import { getT } from "@/lib/i18n/server";
@@ -39,6 +39,7 @@ export type PlaceOrderResult =
 
 export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
   const { t, locale } = await getT();
+  if (!CHECKOUT_OPEN) return { ok: false, error: t("closed.title") };
   const parsed = Schema.safeParse(input);
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};

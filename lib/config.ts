@@ -10,6 +10,11 @@ export const SHOW_PRICES: boolean = false;
  * Set to false when the real collection is in the shop.
  */
 export const SHOW_SAMPLE_NOTICE: boolean = true;
+/**
+ * While false, no orders can be placed: the bag and checkout page say so, and the server refuses orders.
+ * Set to true when the real collection is in the shop.
+ */
+export const CHECKOUT_OPEN: boolean = false;
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
